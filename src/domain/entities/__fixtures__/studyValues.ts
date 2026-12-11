@@ -7,6 +7,11 @@ export const NOT_REPORTED = "NR";
 
 export const MALARIA = "Malaria";
 export const DENGUE = "Dengue";
+export const DISEASE_WITHOUT_VECTOR_GENUS = "Disease without vector genus";
+
+// Not xMART values: the mosquito genus the app names for each disease.
+export const ANOPHELES = "Anopheles";
+export const AEDES = "Aedes";
 
 export const PYRETHROIDS = "PYRETHROIDS";
 export const ORGANOPHOSPHATES = "ORGANOPHOSPHATES";

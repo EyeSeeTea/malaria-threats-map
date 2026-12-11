@@ -8,7 +8,7 @@ import { Trans, useTranslation } from "react-i18next";
 import { Snackbar } from "../../common/Snackbar";
 import { State } from "../../../../store/types";
 import { selectInvasiveFilters } from "../../../../store/reducers/invasive-reducer";
-import { keepsMapBehaviourBeforeDisease } from "../../../../store/diseaseMapBehaviour";
+import { getMapVectorGenus } from "../../../../store/diseaseMapBehaviour";
 
 const mapStateToProps = (state: State) => ({
     invasiveFilters: selectInvasiveFilters(state),
@@ -16,25 +16,23 @@ const mapStateToProps = (state: State) => ({
 
 type Props = ReturnType<typeof mapStateToProps>;
 
-/**
- * Whether the filters and the legend show the link to report invasive Anopheles species: for malaria,
- * and while no disease is set. Anopheles carries malaria, not dengue.
- */
-export function showsAnophelesReportLink(disease: string | undefined): boolean {
-    return keepsMapBehaviourBeforeDisease(disease);
-}
-
 function VectorOccuranceFilters({ invasiveFilters }: Props) {
     const { t } = useTranslation();
+    const vectorGenus = getMapVectorGenus(invasiveFilters.disease);
+
     return (
         <>
             <InvasiveDiseaseFilter />
             <VectorSpeciesFilter from="map" />
             <YearRangeSelector />
-            {showsAnophelesReportLink(invasiveFilters.disease) && (
+            {vectorGenus !== undefined && (
                 <Snackbar>
-                    <Trans i18nKey="common.invasive.legend.vector_occurrance.link_content_1">
-                        If you have detected invasive <i>Anopheles</i> vector species please report to us through the
+                    <Trans
+                        i18nKey="common.invasive.legend.vector_occurrance.link_content_1"
+                        values={{ vector: vectorGenus }}
+                    >
+                        If you have detected invasive <i>{vectorGenus}</i> vector species please report to us through
+                        the
                     </Trans>
                     <Link href={t("common.invasive.legend.vector_occurrance.link")} target="_blank">
                         {t("common.invasive.legend.vector_occurrance.link_text")}

@@ -1,6 +1,6 @@
 import { createPreventionStudy, createPreventionStudyOf } from "../__fixtures__/studyFixtures";
-import { DENGUE, MALARIA } from "../__fixtures__/studyValues";
-import { belongsToDisease, defaultDisease, getDiseases, getInitialDisease } from "../Disease";
+import { AEDES, ANOPHELES, DENGUE, DISEASE_WITHOUT_VECTOR_GENUS, MALARIA } from "../__fixtures__/studyValues";
+import { belongsToDisease, defaultDisease, getDiseases, getInitialDisease, getVectorGenus } from "../Disease";
 
 const studiesOf = (diseases: ReadonlyArray<string | null | undefined>) =>
     diseases.map(disease => createPreventionStudyOf(disease));
@@ -59,6 +59,16 @@ describe("Disease", () => {
             expect(
                 studiesOf([MALARIA, DENGUE, "", null, undefined]).map(study => belongsToDisease(study, MALARIA))
             ).toEqual([true, false, false, false, false]);
+        });
+    });
+
+    describe("getVectorGenus", () => {
+        it("is Anopheles for malaria and Aedes for dengue", () => {
+            expect([MALARIA, DENGUE].map(getVectorGenus)).toEqual([ANOPHELES, AEDES]);
+        });
+
+        it("is undefined for a disease with no genus declared", () => {
+            expect(getVectorGenus(DISEASE_WITHOUT_VECTOR_GENUS)).toBeUndefined();
         });
     });
 });

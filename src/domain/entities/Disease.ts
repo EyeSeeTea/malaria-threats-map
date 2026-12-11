@@ -7,6 +7,15 @@ import { Study } from "./Study";
  */
 export const defaultDisease = "Malaria";
 
+/**
+ * The mosquito genus that carries each disease, as the texts of the vector maps name it. The data does
+ * not carry it, so it is declared here, once.
+ */
+const vectorGenusByDisease: ReadonlyMap<string, string> = new Map([
+    [defaultDisease, "Anopheles"],
+    ["Dengue", "Aedes"],
+]);
+
 type DiseaseSource = Pick<Study, "DISEASE">;
 
 /** The distinct diseases of the studies, in the order they first appear. */
@@ -31,4 +40,9 @@ export function getInitialDisease(studies: ReadonlyArray<DiseaseSource>): string
  */
 export function belongsToDisease(study: DiseaseSource, disease: string | undefined): boolean {
     return disease !== undefined && study.DISEASE === disease;
+}
+
+/** The mosquito genus that carries the disease, or undefined for a disease with no genus declared. */
+export function getVectorGenus(disease: string): string | undefined {
+    return vectorGenusByDisease.get(disease);
 }

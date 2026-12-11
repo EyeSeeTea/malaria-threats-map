@@ -1,4 +1,4 @@
-import { DENGUE, MALARIA } from "../../../../domain/entities/__fixtures__/studyValues";
+import { DENGUE, DISEASE_WITHOUT_VECTOR_GENUS, MALARIA } from "../../../../domain/entities/__fixtures__/studyValues";
 import { DIAGNOSIS_THEME, INVASIVE_THEME, PREVENTION_THEME } from "../../../store/__fixtures__/filtersFixtures";
 import { showsLegendNotice } from "../Legend";
 
@@ -16,8 +16,12 @@ describe("Legend", () => {
             expect(showsLegendNotice(INVASIVE_THEME, MALARIA)).toBe(true);
         });
 
-        it("hides the notice on the invasive map for another disease", () => {
-            expect(showsLegendNotice(INVASIVE_THEME, DENGUE)).toBe(false);
+        it("shows the notice on the invasive map for dengue", () => {
+            expect(showsLegendNotice(INVASIVE_THEME, DENGUE)).toBe(true);
+        });
+
+        it("hides the notice on the invasive map for a disease with no genus declared", () => {
+            expect(showsLegendNotice(INVASIVE_THEME, DISEASE_WITHOUT_VECTOR_GENUS)).toBe(false);
         });
 
         it("hides the notice on the other themes", () => {
