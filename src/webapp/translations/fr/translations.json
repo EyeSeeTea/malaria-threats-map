@@ -501,6 +501,7 @@
                 "other_insecticide_class_label": "Autres insecticides auxquels une résistance a été détectée sur ce site:",
                 "other_mechanisms": "Autres mécanismes détectés",
                 "other_insecticide_class_none": "Rien",
+                "species": "Espèces",
                 "resistance": {
                     "mosquito_mortality": "% mortalité de moustique",
                     "number_of_tests": "nombre testé"
@@ -813,12 +814,12 @@
                     "link": "https://www.who.int/teams/global-malaria-programme/prevention/vector-control/global-databases-on-invasive-mosquito-vector-species",
                     "not_found": "Pas trouvé",
                     "link_text": "formulaire de rapport",
-                    "link_content_1": "Si vous avez détecté une espèce invasive vecteur <1>Anopheles</1>, veuillez nous en informer via le ",
+                    "link_content_1": "Si vous avez détecté une espèce invasive vecteur <1>{{vector}}</1>, veuillez nous en informer via le ",
                     "help": {
-                        "p1": "Cette carte représente les données de la <1>surveillance vectorielle des moustiques anophèles</1>. Chaque point sur la carte représente un site d'étude contenant une ou plusieurs études. La couleur du point indique si l'espèce est envahissante ou originaire de la région.",
+                        "p1": "Cette carte représente les données de la <1>surveillance vectorielle des moustiques {{vector}}</1>. Chaque point sur la carte représente un site d'étude contenant une ou plusieurs études. La couleur du point indique si l'espèce est envahissante ou originaire de la région.",
                         "p2": "",
                         "footer": "Source des données : publications et rapports non publiés et informations des bureaux de pays.",
-                        "question": "Veuillez signaler la détection d'espèces vectrices anophèles envahissantes en utilisant ce <2 href='/'>formulaire de signalement</2>."
+                        "question": "Veuillez signaler la détection d'espèces vectrices {{vector}} envahissantes en utilisant ce <2 href='/'>formulaire de signalement</2>."
                     }
                 }
             }

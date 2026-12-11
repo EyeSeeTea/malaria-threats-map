@@ -1,4 +1,4 @@
-import { defaultDisease } from "../../domain/entities/Disease";
+import { defaultDisease, getVectorGenus } from "../../domain/entities/Disease";
 import { Source } from "./actions/base-actions";
 
 /** The diseases chosen on the vector themes, the only ones with a disease filter. */
@@ -23,7 +23,7 @@ export function getThemeDisease(theme: string, vectorDiseases: VectorThemeDiseas
  * Whether the maps keep the behaviour they had before the disease filter: with the default disease,
  * and while no disease is set.
  */
-export function keepsMapBehaviourBeforeDisease(disease: string | undefined): boolean {
+function keepsMapBehaviourBeforeDisease(disease: string | undefined): boolean {
     return disease === undefined || disease === defaultDisease;
 }
 
@@ -34,4 +34,12 @@ export function keepsMapBehaviourBeforeDisease(disease: string | undefined): boo
  */
 export function replacesValuesNotOfferedOnMap(from: Source, disease: string | undefined): boolean {
     return from === "map" && !keepsMapBehaviourBeforeDisease(disease);
+}
+
+/**
+ * The mosquito genus the texts of a vector map name: the one of its disease, or of the default disease
+ * while none is set. Undefined for a disease with no genus declared, whose texts are hidden.
+ */
+export function getMapVectorGenus(disease: string | undefined): string | undefined {
+    return getVectorGenus(disease ?? defaultDisease);
 }

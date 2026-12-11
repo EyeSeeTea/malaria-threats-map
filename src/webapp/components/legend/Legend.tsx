@@ -17,6 +17,7 @@ import { ExpandLess, ExpandMore } from "@mui/icons-material";
 import { Trans, useTranslation } from "react-i18next";
 import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline";
 import { Link } from "react-router-dom";
+import { getMapVectorGenus, getThemeDisease } from "../../store/diseaseMapBehaviour";
 
 const StyledButton = styled(Button)`
     color: black;
@@ -67,6 +68,15 @@ const Body = styled.div`
     padding: 20px;
 `;
 
+/**
+ * Whether the legend shows the notice below its help: on the diagnosis and invasive maps, when the
+ * disease of the map has a mosquito genus for the invasive notice to name. The diagnosis maps are
+ * always on the default disease.
+ */
+export function showsLegendNotice(theme: string, themeDisease: string | undefined): boolean {
+    return (theme === "diagnosis" || theme === "invasive") && getMapVectorGenus(themeDisease) !== undefined;
+}
+
 const mapStateToProps = (state: State) => ({
     filters: selectFilters(state),
     theme: selectTheme(state),
@@ -103,6 +113,11 @@ const Legend: React.FC<Props> = ({
     const [mapTypeHelpKey, setMapTypeHelpKey] = React.useState<string>("");
 
     const { t } = useTranslation();
+    const themeDisease = getThemeDisease(theme, {
+        prevention: preventionFilters.disease,
+        invasive: invasiveFilters.disease,
+    });
+    const vectorGenus = getMapVectorGenus(themeDisease);
 
     const WhoManualLink = "https://www.who.int/publications/i/item/9789240051089";
     const NewWhoManualLink = "https://iris.who.int/handle/10665/356964";
@@ -152,7 +167,7 @@ const Legend: React.FC<Props> = ({
                         <Stack gap={1} marginTop="10px">
                             <HelpContainer gap={1}>
                                 <Typography variant="caption" sx={{ overflowWrap: "break-word" }}>
-                                    <Trans i18nKey={`${mapTypeHelpKey}.p1`} t={t}>
+                                    <Trans i18nKey={`${mapTypeHelpKey}.p1`} t={t} values={{ vector: vectorGenus }}>
                                         This map contains data from <strong>intensity concentration bioassays</strong>.
                                         Each dot on the map represents a study site containing one or more studies. In
                                         sites where studies show varying levels of resistance intensity, the colour of
@@ -186,12 +201,16 @@ const Legend: React.FC<Props> = ({
                             <Footer>
                                 <Subtitle fontStyle={"italic"}>{t(`${mapTypeHelpKey}.footer`)}</Subtitle>
                             </Footer>
-                            {(theme === "invasive" || theme === "diagnosis") && (
+                            {showsLegendNotice(theme, themeDisease) && (
                                 <Question>
                                     <ErrorOutlineIcon sx={{ color: "#2fb3af" }} />
                                     <span style={{ marginLeft: "6px" }}>
-                                        <Trans i18nKey={`${mapTypeHelpKey}.question`} t={t}>
-                                            Please report the detection of invasive Anopheles vector species using this{" "}
+                                        <Trans
+                                            i18nKey={`${mapTypeHelpKey}.question`}
+                                            t={t}
+                                            values={{ vector: vectorGenus }}
+                                        >
+                                            {`Please report the detection of invasive ${vectorGenus} vector species using this`}{" "}
                                             <Link to="/share-data">reporting form</Link>.
                                         </Trans>
                                     </span>

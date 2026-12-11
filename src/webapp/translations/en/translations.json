@@ -500,6 +500,7 @@
                 "other_insecticide_class_label": "Other insecticides to which resistance was detected in this site:",
                 "other_mechanisms": "Other mechanisms detected",
                 "other_insecticide_class_none": "None",
+                "species": "Species",
                 "resistance": {
                     "mosquito_mortality": "% mosquito mortality",
                     "number_of_tests": "No. of mosquitoes tested"
@@ -811,12 +812,12 @@
                     "link": "https://www.who.int/teams/global-malaria-programme/prevention/vector-control/global-databases-on-invasive-mosquito-vector-species",
                     "not_found": "Not found",
                     "link_text": "reporting form",
-                    "link_content_1": "If you have detected invasive <1>Anopheles</1> vector species please report to us through the ",
+                    "link_content_1": "If you have detected invasive <1>{{vector}}</1> vector species please report to us through the ",
                     "help": {
-                        "p1": "This map represents sites where <1><i>Anopheles</i> mosquitoes</1> (of the species selected in the filter) have been detected. The colour of the dots shows whether the species is invasive or native to the site.",
+                        "p1": "This map represents sites where <1><i>{{vector}}</i> mosquitoes</1> (of the species selected in the filter) have been detected. The colour of the dots shows whether the species is invasive or native to the site.",
                         "p2": "",
                         "footer": "Data source: Publications and unpublished reports and information from country offices.",
-                        "question": "Please report the detection of invasive Anopheles vector species using this <2 href='/'>reporting form</2>."
+                        "question": "Please report the detection of invasive {{vector}} vector species using this <2 href='/'>reporting form</2>."
                     }
                 }
             }

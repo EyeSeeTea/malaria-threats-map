@@ -1,8 +1,12 @@
-import { DENGUE, MALARIA } from "../../../domain/entities/__fixtures__/studyValues";
+import {
+    AEDES,
+    ANOPHELES,
+    DENGUE,
+    DISEASE_WITHOUT_VECTOR_GENUS,
+    MALARIA,
+} from "../../../domain/entities/__fixtures__/studyValues";
 import { DIAGNOSIS_THEME, INVASIVE_THEME, PREVENTION_THEME, TREATMENT_THEME } from "../__fixtures__/filtersFixtures";
-import { getThemeDisease, replacesValuesNotOfferedOnMap } from "../diseaseMapBehaviour";
-
-// keepsMapBehaviourBeforeDisease is pinned through showsAnophelesReportLink in VectorOccuranceFilters.spec.
+import { getMapVectorGenus, getThemeDisease, replacesValuesNotOfferedOnMap } from "../diseaseMapBehaviour";
 
 describe("diseaseMapBehaviour", () => {
     describe("getThemeDisease", () => {
@@ -38,6 +42,20 @@ describe("diseaseMapBehaviour", () => {
 
         it("keeps today's behaviour on Data Download, whatever the disease of the map", () => {
             expect(replacesValuesNotOfferedOnMap("download", DENGUE)).toBe(false);
+        });
+    });
+
+    describe("getMapVectorGenus", () => {
+        it("is the genus of the disease: Anopheles for malaria, Aedes for dengue", () => {
+            expect([MALARIA, DENGUE].map(getMapVectorGenus)).toEqual([ANOPHELES, AEDES]);
+        });
+
+        it("is Anopheles while no disease is set, as the map does today", () => {
+            expect(getMapVectorGenus(undefined)).toBe(ANOPHELES);
+        });
+
+        it("is undefined for a disease with no genus declared, so its texts are hidden", () => {
+            expect(getMapVectorGenus(DISEASE_WITHOUT_VECTOR_GENUS)).toBeUndefined();
         });
     });
 });

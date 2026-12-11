@@ -49,6 +49,9 @@ export const STEPHENSI_TYPE_FORM_APP_LABEL = "Type form (app)";
 export const STEPHENSI_MYSORENSIS_APP_LABEL = "Mysorensis (app)";
 export const NOT_REPORTED_APP_LABEL = "Form unspecified (app)";
 
+// The English text of the links of the Vector occurrence filters sentence and legend notice.
+export const REPORTING_FORM_ENGLISH = "reporting form";
+
 /** Adds the app's English labels of three vector species, nested as translations.json has them. */
 export function addVectorSpeciesAppLabels(): void {
     const vectorSpeciesOptions = {
