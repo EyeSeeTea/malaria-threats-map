@@ -37,7 +37,7 @@ const FEATURES_SERVER = "https://extranet.who.int/map/rest/services";
 const XMART_URL_STAGING = "https://xmart-api-public-uat.who.int/MAL_THREATS";
 const XMART_URL_PROD = "https://xmart-api-public.who.int/MAL_THREATS";
 
-const FEEDBACK_EMAIL_FROM = process.env.REACT_APP_FEEDBACK_EMAIL_FROM;
+const FEEDBACK_EMAIL_FROM = process.env.REACT_APP_FEEDBACK_EMAIL_FROM ?? "";
 
 const BACKEND_URL_STAGING = "https://apps-dev.who.int/malaria-api";
 const BACKEND_URL_PROD = "https://apps.who.int/malaria-api";
@@ -51,21 +51,9 @@ if (!REACT_APP_MAPBOX_TOKEN) {
     throw Error("REACT_APP_MAPBOX_TOKEN is not configured");
 }
 
-if (!FEEDBACK_EMAIL_FROM) {
-    throw Error("REACT_APP_FEEDBACK_EMAIL_FROM is not configured");
-}
+const FEEDBACK_EMAIL_TO = process.env.REACT_APP_FEEDBACK_EMAIL_TO ?? "";
 
-const FEEDBACK_EMAIL_TO = process.env.REACT_APP_FEEDBACK_EMAIL_TO;
-
-if (!FEEDBACK_EMAIL_TO) {
-    throw Error("REACT_APP_FEEDBACK_EMAIL_TO is not configured");
-}
-
-const FEEDBACK_EMAIL_SECURE_TOKEN = process.env.REACT_APP_FEEDBACK_EMAIL_SECURE_TOKEN;
-
-if (!FEEDBACK_EMAIL_SECURE_TOKEN) {
-    throw Error("REACT_APP_FEEDBACK_EMAIL_SECURE_TOKEN is not configured");
-}
+const FEEDBACK_EMAIL_SECURE_TOKEN = process.env.REACT_APP_FEEDBACK_EMAIL_SECURE_TOKEN ?? "";
 
 const stagingMapServer = {
     mapServerUrl: WHO_MALARIA_THREATS_MAP_STAGING,
